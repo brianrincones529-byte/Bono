@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Trolleo de Regalo! 🎁</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #1a1a2e; /* Fondo oscuro de trolleo */
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            text-align: center;
+            position: relative;
+        }
+
+        /* Estilo del regalo (emoji) */
+        #regalo {
+            font-size: 100px; /* Tamaño grande del emoji */
+            cursor: pointer;
+            user-select: none; /* No se puede seleccionar el texto */
+            
+            /* Animación del movimiento 'pa pa pa' */
+            animation: palpito 1.5s ease-in-out infinite;
+        }
+
+        /* Coreografía de la animación del palpito (pa pa pa) */
+        @keyframes palpito {
+            0%, 100% {
+                transform: scale(1);
+            }
+            30%, 50%, 70% {
+                transform: scale(1.1); /* Se agranda un poquito rítmicamente */
+            }
+            40%, 60% {
+                transform: scale(0.95); /* Se encoge un poco */
+            }
+        }
+
+        /* Estilo de la imagen del trolleo (gorila) */
+        #gorila {
+            width: 300px; /* Tamaño de la imagen */
+            height: auto;
+            display: none; /* Inicialmente oculta */
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.7); /* Brillo rojo de trolleo */
+            
+            /* Animación de la aparición repentina */
+            animation: aparicionDirecta 0.5s ease-out;
+        }
+
+        /* Coreografía de la aparición directa */
+        @keyframes aparicionDirecta {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <div id="regalo">🎁</div>
+        
+        <img id="gorila" src="gorila.jpg" alt="Trolleo"> 
+    </div>
+
+    <script>
+        const regalo = document.getElementById('regalo');
+        const gorila = document.getElementById('gorila');
+
+        // Función que se ejecuta al hacer clic en el regalo
+        regalo.addEventListener('click', () => {
+            // 1. Escondemos el regalo
+            regalo.style.display = 'none';
+
+            // 2. Mostramos la imagen del gorila
+            gorila.style.display = 'block';
+
+            // 3. También podrías añadir un sonido de 'jaja' o un grito aquí si quisieras, jaja.
+        });
+    </script>
+</body>
+</html>
